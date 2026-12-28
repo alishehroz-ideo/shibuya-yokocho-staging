@@ -123,14 +123,14 @@
 
   // ---- sound ----
   // GameBull mute = their own sound button (#mute-toggle: music and effects together, as their onclick does). Their
-  // default is muted (their README: "The game starts muted"; their handoff: "Initial mute is intentional"), so GameBull
-  // keeps it muted until the player chooses, and remembers the player's choice (their page does not save it).
+  // default is muted (their README: "The game starts muted"; their handoff: "Initial mute is intentional"), so build 1-3
+  // kept it muted until the player chose. Build 4 (client side request, 2026-12-28): sound ON until the player chooses, and remembers the player's choice (their page does not save it).
   // Their sounds play only in a GameBull run: not under the lobby, the board or the end panel.
   var MUTE_KEY = "JokkiSuberi_Muted";
   var pref = true, saved = null;
   try { saved = localStorage.getItem(MUTE_KEY); } catch (e) { /* private mode */ }
-  pref = saved !== "0";
-  log("Sound " + (pref ? "OFF" : "ON") + (saved === null ? " (their default: muted, until the player chooses)." : " (the player's choice)."));
+  pref = saved === "1";                // muted only when the player chose it
+  log("Sound " + (pref ? "OFF" : "ON") + (saved === null ? " (GameBull default: sound on, until the player chooses; their own page starts muted)." : " (the player's choice)."));
   function savePref() { try { localStorage.setItem(MUTE_KEY, pref ? "1" : "0"); } catch (e) { /* private mode */ } }
   function gateOpen() { return !!R && R.live && !R.silent; }
   ["resumeMusic", "effect", "celebrate", "sample", "startSlide", "resumeSlide"].forEach(function (m) {
